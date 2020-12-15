@@ -40,7 +40,9 @@
     ctl_apexd_prop
     dataloader_manager_service
     debugfs_kprobes
+    dmabuf_heap_device
     dmabuf_system_heap_device
+    dmabuf_system_secure_heap_device
     device_config_storage_native_boot_prop
     device_config_sys_traced_prop
     device_config_window_manager_native_boot_prop

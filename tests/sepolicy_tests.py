@@ -37,6 +37,11 @@ def TestCoreDataTypeViolations(pol):
     return pol.AssertPathTypesHaveAttr(["/data/"], ["/data/vendor",
             "/data/vendor_ce", "/data/vendor_de"], "core_data_file_type")
 
+#def TestDmaHeapDevTypeViolations(pol):
+#    return pol.AssertPathTypesHaveAttr(["/dev/dma_heap/"], [],
+#                                       "dmabuf_heap_device_type")
+#
+
 ###
 # extend OptionParser to allow the same option flag to be used multiple times.
 # This is used to allow multiple file_contexts files and tests to be
@@ -62,6 +67,7 @@ Tests = [
     "TestDebugfsTypeViolations",
     "TestVendorTypeViolations",
     "TestCoreDataTypeViolations",
+#    "TestDmaHeapDevTypeViolations",
 ]
 
 if __name__ == '__main__':
@@ -115,6 +121,8 @@ if __name__ == '__main__':
         results += TestVendorTypeViolations(pol)
     if options.test is None or "TestCoreDataTypeViolations" in options.test:
         results += TestCoreDataTypeViolations(pol)
+#    if options.test is None or "TestDmaHeapDevTypeViolations" in options.test:
+#        results += TestDmaHeapDevTypeViolations(pol)
 
     if len(results) > 0:
         sys.exit(results)
