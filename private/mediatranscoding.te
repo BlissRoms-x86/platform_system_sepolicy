@@ -1,3 +1,6 @@
 typeattribute mediatranscoding coredomain;
 
 init_daemon_domain(mediatranscoding)
+
+# Allow mediatranscoding to access the DMA-BUF system heap
+allow mediatranscoding dmabuf_system_heap_device:chr_file r_file_perms;
